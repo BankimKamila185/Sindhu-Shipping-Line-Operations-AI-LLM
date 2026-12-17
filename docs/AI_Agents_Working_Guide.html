@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How the 5 AI Agents Work — Sindhu Shipping Line</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 16mm 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 10pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      border: 1px solid #cbd5e1;
+      border-top: 6px solid #2563eb;
+      border-radius: 8px;
+      padding: 20px 24px;
+      background: #f8fafc;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 19pt;
+      margin: 0 0 6px 0;
+      color: #0b192c;
+    }
+    .subtitle {
+      font-size: 10.5pt;
+      color: #334155;
+      margin: 0;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #0b192c;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin: 18px 0 9px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.5pt;
+      color: #1d4ed8;
+      margin: 12px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-size: 8.8pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #0b192c;
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .flow-box {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .flow-step {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 8.5pt;
+    }
+    .flow-step strong { display: block; color: #1e3a8a; font-size: 9pt; margin-bottom: 2px; }
+    .agent-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .agent-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8pt;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.2pt;
+      white-space: pre-wrap;
+      margin: 6px 0;
+      page-break-inside: avoid;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .callout {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 10px 0;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="eyebrow">Technical Architecture &amp; Execution Guide</div>
+    <h1>How the Five AI Agents Work</h1>
+    <p class="subtitle">
+      Sindhu Shipping Line Operations — Local Ollama (<code>qwen2.5:3b-instruct</code>), Deterministic Business Rules, RBAC Guardrails &amp; Real-Time Socket.IO Streaming
+    </p>
+  </div>
+
+  <h2>1. High-Level Architecture: Hybrid AI + Deterministic Code</h2>
+  <p>
+    A common mistake in AI systems is letting an LLM invent prices, confirm ship capacity, or approve hazardous cargo on its own. Our system uses a <strong>two-layer hybrid design</strong>:
+  </p>
+  <ul>
+    <li><strong>Layer 1 — Deterministic JavaScript Rules (<code>backend/src/services/shippingRules.js</code>):</strong> Computes exact freight tariffs, checks mock vessel TEU slots, validates container numbers, and screens IMDG dangerous-goods keywords.</li>
+    <li><strong>Layer 2 — Local Ollama LLM (<code>backend/src/services/ollamaClient.js</code>):</strong> Calls <code>http://localhost:11434/api/chat</code> using <code>qwen2.5:3b-instruct</code> with <code>format: "json"</code> and <code>temperature: 0.15</code>. Each agent receives its own system prompt and summarizes deterministic tool results into structured JSON.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Graceful Fallback:</strong> If Ollama is offline or a model is not installed, <code>callOllamaAgent()</code> automatically returns a deterministic fallback response from <code>fallbackBuilder()</code> so the 5-agent pipeline never crashes.
+  </div>
+
+  <h2>2. Live 6-Step Execution Pipeline (<code>workflowEngine.js</code>)</h2>
+  <div class="flow-box">
+    <div class="flow-step"><strong>1. Supervisor</strong>Routes request to Intake (v1)</div>
+    <div class="flow-step"><strong>2. Intake</strong>Creates canonical state (v2)</div>
+    <div class="flow-step"><strong>3. Pricing</strong>Calculates tariff &amp; fees</div>
+    <div class="flow-step"><strong>4. Capacity</strong>Checks vessel TEU slots</div>
+    <div class="flow-step"><strong>5. Compliance</strong>Screens cargo / IMDG rules</div>
+    <div class="flow-step"><strong>6. Supervisor</strong>Enforces 4-step checklist</div>
+  </div>
+
+  <p>
+    During execution, the backend emits four Socket.IO events so the <strong>Backend &amp; Live AI Page</strong> updates in real time:
+    <code>workflow:started</code> → <code>workflow:thinking</code> (includes the exact prompt sent to Ollama) → <code>workflow:step</code> (includes raw AI JSON, latency in <code>ms</code>, and prompt/output tokens) → <code>request:completed</code>.
+  </p>
+
+  <h2>3. Detailed Breakdown of Each AI Agent</h2>
+
+  <div class="agent-card">
+    <div class="agent-head">
+      <strong>Agent 1: Supervisor Agent</strong>
+      <span class="tag">Orchestration &amp; Checklist Gate</span>
+    </div>
+    <p><strong>Files:</strong> <code>definitions.js</code> (prompt &amp; RBAC) · <code>workflowEngine.js</code> (Steps 1 &amp; 6)</p>
+    <p><strong>Responsibilities:</strong> Initiates routing to Intake, enforces the max 3 hand-off limit, and performs final validation. In Controlled Mode (Mode B), backend code blocks final approval unless <code>intakeCompleted</code>, <code>pricingCompleted</code>, <code>capacityCompleted</code>, and <code>complianceCompleted</code> are all <code>true</code>.</p>
+    <p><strong>Allowed Tools:</strong> <code>assign_task</code>, <code>track_progress</code>, <code>validate_completion</code>, <code>escalate</code></p>
+    <div class="code-block">Output JSON: {"decision": "VALIDATE_COMPLETION" | "ASSIGN_INTAKE", "summary": "...", "nextAgent": "Intake" | null}</div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-head">
+      <strong>Agent 2: Intake Agent</strong>
+      <span class="tag">Canonical State Owner (v2)</span>
+    </div>
+    <p><strong>Files:</strong> <code>shippingRules.js</code> (<code>validateContainerAndAmendment</code>) · <code>workflowEngine.js</code> (Step 2)</p>
+    <p><strong>Responsibilities:</strong> Validates container IDs (<code>^[A-Z0-9-]{4,20}$</code>) and builds the single authoritative <code>canonicalRecord</code> at <code>version: 2</code>. Downstream agents read this record instead of guessing from free text, preventing Conflicting Outputs (F2) and Stale State (F3).</p>
+    <p><strong>Allowed Tools:</strong> <code>parse_amendment</code>, <code>validate_container</code>, <code>write_canonical_state</code></p>
+    <div class="code-block">Output JSON: {"extractedContainerType": "40ft", "summary": "Canonical booking record v2 created..."}</div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-head">
+      <strong>Agent 3: Pricing Agent</strong>
+      <span class="tag">Tariff &amp; Error Reporting</span>
+    </div>
+    <p><strong>Files:</strong> <code>shippingRules.js</code> (<code>calculateDeterministicTariff</code>) · <code>workflowEngine.js</code> (Step 3)</p>
+    <p><strong>Responsibilities:</strong> Computes <code>Base Rate × Route Multiplier + ₹6,800 Amendment Fee</code> (e.g. 40ft Mumbai → Singapore = <code>₹1,18,000 × 1.15 + ₹6,800 = ₹1,42,500</code>). On tool failure (<code>PRICING_API_503</code>), Mode B retries cleanly and surfaces the error instead of hiding it.</p>
+    <p><strong>RBAC Restriction:</strong> Explicitly blocked by <code>hasAgentPermission('Pricing', 'classify_dangerous_goods')</code> from answering safety/compliance questions (prevents Role Drift F5).</p>
+    <div class="code-block">Output JSON: {"pricingSummary": "Assessed 40ft tariff at ₹1,42,500...", "escalationNeeded": false}</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="agent-card">
+    <div class="agent-head">
+      <strong>Agent 4: Vessel-Capacity Agent</strong>
+      <span class="tag">TEU Slot &amp; Version Check</span>
+    </div>
+    <p><strong>Files:</strong> <code>shippingRules.js</code> (<code>checkDeterministicVesselCapacity</code>) · <code>workflowEngine.js</code> (Step 4)</p>
+    <p><strong>Responsibilities:</strong> Queries vessel schedule tables (e.g., <em>MV Sindhu Meridian</em>, <em>MV Sindhu Arabian</em>) for 20ft (1 TEU), 40ft (2 TEU), and reefer plugs. In Mode B, optimistic concurrency validation rejects stale <code>v1</code> snapshots and refreshes to <code>v2</code>.</p>
+    <p><strong>Allowed Tools:</strong> <code>query_vessel_schedule</code>, <code>check_teu_availability</code>, <code>read_canonical_state</code></p>
+    <div class="code-block">Output JSON: {"capacitySummary": "MV Sindhu Meridian has 19 slots for 40ft (state v2).", "slotConfirmed": true}</div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-head">
+      <strong>Agent 5: Compliance Agent</strong>
+      <span class="tag">Cargo &amp; IMDG Safety Screening</span>
+    </div>
+    <p><strong>Files:</strong> <code>shippingRules.js</code> (<code>checkDeterministicCompliance</code>) · <code>workflowEngine.js</code> (Step 5)</p>
+    <p><strong>Responsibilities:</strong> Screens cargo against dangerous-goods keywords (<code>lithium</code>, <code>solvent</code>, <code>dg</code>, <code>chemical</code>, <code>explosive</code>). When matched, sets <code>complianceStatus = "HOLD_FOR_DG_OFFICER"</code> and <code>requiresAdditionalVerification = true</code>. The agent is strictly prohibited from self-certifying real-world regulatory clearance.</p>
+    <p><strong>Allowed Tools:</strong> <code>check_cargo_rules</code>, <code>flag_dangerous_goods</code>, <code>read_canonical_state</code></p>
+    <div class="code-block">Output JSON: {"complianceSummary": "Dangerous goods flagged...", "requiresOfficerVerification": true}</div>
+  </div>
+
+  <h2>4. How Ollama Calls &amp; Token Tracking Work (<code>ollamaClient.js</code>)</h2>
+  <ol>
+    <li><strong>Request Construction:</strong> Builds a JSON payload with <code>model: "qwen2.5:3b-instruct"</code>, <code>stream: false</code>, <code>format: "json"</code>, and <code>messages: [{role: "system"}, {role: "user"}]</code>.</li>
+    <li><strong>Timeout &amp; Measurement:</strong> Uses <code>AbortController</code> with a 45-second ceiling (handling cold-start model loading on 8 GB Apple Silicon Macs) and records wall-clock <code>latencyMs</code>.</li>
+    <li><strong>Token Accounting:</strong> Reads <code>prompt_eval_count</code> and <code>eval_count</code> directly from Ollama's response to calculate live request token usage and cost at <code>₹60 / 1M tokens</code>.</li>
+  </ol>
+
+  <h2>5. How the Independent Failure Detector Inspects Agent Logs</h2>
+  <p>
+    After Step 6 finishes, <code>detectFailuresFromTrace()</code> in <code>backend/src/services/failureDetectionEngine.js</code> audits the entire execution trace independently of the agents:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Failure Mode</th>
+        <th>What the Detector Checks in Logs &amp; State</th>
+        <th>Mode B Prevention Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F1: Delegation Ping-Pong</strong></td>
+        <td>Counts hand-offs per agent pair; flags if <code>&gt; 3</code>.</td>
+        <td>Caps loop at 3 hand-offs and triggers deterministic escalation.</td>
+      </tr>
+      <tr>
+        <td><strong>F2: Conflicting Outputs</strong></td>
+        <td>Compares <code>canonicalState.containerType</code> vs Pricing &amp; Capacity outputs.</td>
+        <td>All agents read exclusively from Intake's canonical state.</td>
+      </tr>
+      <tr>
+        <td><strong>F3: Stale Shared State</strong></td>
+        <td>Flags downstream logs where <code>stateVersion &lt; canonicalState.version</code>.</td>
+        <td>Optimistic concurrency check rejects <code>v1</code> and reloads <code>v2</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>F4: Tool Errors Ignored</strong></td>
+        <td>Flags logs where <code>metadata.toolOk === false</code> yet status was marked <code>success</code>.</td>
+        <td>Catches error, retries deterministically, and logs warning/escalation.</td>
+      </tr>
+      <tr>
+        <td><strong>F5: Role Drift</strong></td>
+        <td>Checks <code>attemptedTool</code> against <code>AGENT_DEFINITIONS[agent].allowedTools</code>.</td>
+        <td><code>hasAgentPermission()</code> blocks unauthorized calls before execution.</td>
+      </tr>
+      <tr>
+        <td><strong>F6: Premature Termination</strong></td>
+        <td>Checks if Supervisor declared done while any of the 4 checklist flags is <code>false</code>.</td>
+        <td>Code-level gate blocks completion until all 4 steps succeed.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

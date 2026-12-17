@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sindhu Shipping Line — Project Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      border: 1px solid #cbd5e1;
+      border-top: 6px solid #0b192c;
+      border-radius: 8px;
+      padding: 24px 26px;
+      background: #f8fafc;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20pt;
+      margin: 0 0 8px 0;
+      color: #0b192c;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 11pt;
+      color: #334155;
+      margin: 0 0 14px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 9.5pt;
+    }
+    .meta-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .meta-box strong { display: block; color: #64748b; font-size: 8.5pt; text-transform: uppercase; }
+    h2 {
+      font-size: 13.5pt;
+      color: #0b192c;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin: 20px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #1e3a8a;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul { margin: 4px 0 10px 18px; padding: 0; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px 0;
+      font-size: 9.2pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #0b192c;
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .kpi {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .kpi .label { font-size: 8.5pt; color: #64748b; font-weight: 600; }
+    .kpi .val { font-size: 14pt; font-weight: 800; color: #0b192c; margin: 2px 0; }
+    .kpi .sub { font-size: 8.5pt; color: #475569; }
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="eyebrow">LLMs, RAG &amp; Agentic AI — Project Documentation (Problem Statement 118)</div>
+    <h1>Sindhu Shipping Line Operations</h1>
+    <p class="subtitle">Multi-Agent AI Failure Diagnosis, Cost Quantification &amp; Controlled Workflow Redesign</p>
+    <div class="meta-grid">
+      <div class="meta-box"><strong>Frontend Stack</strong>React 19, Vite 6, Recharts, Socket.IO Client</div>
+      <div class="meta-box"><strong>Backend Stack</strong>Node.js, Express, Socket.IO, Mongoose / Demo Store</div>
+      <div class="meta-box"><strong>Local AI Engine</strong>Ollama (<code>qwen2.5:3b-instruct</code>) + Deterministic Fallback</div>
+    </div>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  <p>
+    Sindhu Shipping Line processes container booking amendments (for example, upgrading a <code>20ft</code> container to <code>40ft</code>) using a five-agent AI system. In a 1-week operational baseline of <strong>2,400</strong> amendment requests, <strong>312 requests (13%)</strong> failed or stalled due to multi-agent coordination errors. Because failed executions loop and retry, they consume <strong>41,000 tokens</strong> on average compared to <strong>18,000 tokens</strong> for successful requests—causing 13% of requests to waste <strong>25.39% (₹767.52)</strong> of the weekly AI token budget.
+  </p>
+  <p>
+    This full-stack application demonstrates the complete lifecycle: submitting live container amendments, streaming local Ollama agent execution in real time via Socket.IO, automatically detecting all six failure modes, quantifying token costs, triggering early warning alerts, and proving that a code-enforced controlled workflow prevents every failure.
+  </p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="label">Total Requests (Week 1)</div><div class="val">2,400</div><div class="sub">2,088 succeeded (87%)</div></div>
+    <div class="kpi"><div class="label">Failed Requests</div><div class="val" style="color:#dc2626;">312</div><div class="sub">13.00% failure rate</div></div>
+    <div class="kpi"><div class="label">Total Tokens Used</div><div class="val">50.376M</div><div class="sub">37.584M ok / 12.792M fail</div></div>
+    <div class="kpi"><div class="label">Weekly Cost (₹60/1M)</div><div class="val" style="color:#2563eb;">₹3,022.56</div><div class="sub">₹767.52 wasted (25.39%)</div></div>
+  </div>
+
+  <h2>2. System Architecture &amp; Five Specialized AI Agents</h2>
+  <p>
+    All five agents share the local Ollama model (<code>qwen2.5:3b-instruct</code>) via a secure backend proxy (<code>backend/src/services/ollamaClient.js</code>), while critical business calculations and safety gates are enforced deterministically in JavaScript (<code>backend/src/services/shippingRules.js</code>) so the LLM never independently approves vessel slots, freight tariffs, or dangerous goods.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Primary Responsibility</th>
+        <th>Permitted Actions (RBAC)</th>
+        <th>Forbidden Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Supervisor</strong></td>
+        <td>Orchestration &amp; final completion validation</td>
+        <td><code>assign_task</code>, <code>track_progress</code>, <code>validate_completion</code>, <code>escalate</code></td>
+        <td><code>calculate_tariff</code>, <code>reserve_vessel_slot</code>, <code>classify_dangerous_goods</code></td>
+      </tr>
+      <tr>
+        <td><strong>Intake</strong></td>
+        <td>Extraction &amp; canonical state ownership (v2)</td>
+        <td><code>parse_amendment</code>, <code>validate_container</code>, <code>write_canonical_state</code></td>
+        <td><code>calculate_tariff</code>, <code>classify_dangerous_goods</code>, <code>finalize_workflow</code></td>
+      </tr>
+      <tr>
+        <td><strong>Pricing</strong></td>
+        <td>Tariff &amp; amendment fee calculation</td>
+        <td><code>calculate_tariff</code>, <code>read_canonical_state</code>, <code>report_pricing_error</code></td>
+        <td><code>classify_dangerous_goods</code>, <code>approve_compliance</code>, <code>override_capacity</code></td>
+      </tr>
+      <tr>
+        <td><strong>Vessel-Capacity</strong></td>
+        <td>TEU slot &amp; vessel schedule lookup</td>
+        <td><code>query_vessel_schedule</code>, <code>check_teu_availability</code>, <code>read_canonical_state</code></td>
+        <td><code>calculate_tariff</code>, <code>classify_dangerous_goods</code>, <code>modify_canonical_container</code></td>
+      </tr>
+      <tr>
+        <td><strong>Compliance</strong></td>
+        <td>Cargo &amp; IMDG dangerous-goods screening</td>
+        <td><code>check_cargo_rules</code>, <code>flag_dangerous_goods</code>, <code>read_canonical_state</code></td>
+        <td><code>calculate_tariff</code>, <code>reserve_vessel_slot</code>, <code>issue_regulatory_certificate</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>3. Task 138.1 &amp; 138.3 — Six Failure Modes, Root Causes &amp; Code Fixes</h2>
+  <p>
+    Unprotected multi-agent systems (<strong>Mode A</strong>) are prone to coordination failures because responsibilities are ambiguous, there is no single source of truth for booking fields, and errors are buried inside natural-language replies. The table below summarizes all six failures from the logs and how our Controlled Workflow (<strong>Mode B</strong>) prevents them.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Failure Mode</th>
+        <th>Count (Share)</th>
+        <th>Log Pattern &amp; Plain Explanation</th>
+        <th>Code-Enforced Fix (Mode B)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F1: Delegation Ping-Pong</strong></td>
+        <td>74 (23.72%)</td>
+        <td>6+ hand-offs between Supervisor and Pricing without converging.</td>
+        <td>Hard cap of max 3 hand-offs + deterministic routing table + escalation.</td>
+      </tr>
+      <tr>
+        <td><strong>F2: Conflicting Outputs</strong></td>
+        <td>60 (19.23%)</td>
+        <td>Pricing quotes <code>20ft</code> while Capacity checks <code>40ft</code> from free text.</td>
+        <td>Single canonical booking state owned exclusively by Intake.</td>
+      </tr>
+      <tr>
+        <td><strong>F3: Stale Shared State</strong></td>
+        <td>52 (16.67%)</td>
+        <td>Capacity reads an older <code>v1</code> snapshot before Intake writes <code>v2</code>.</td>
+        <td>Versioned state store + optimistic concurrency checks.</td>
+      </tr>
+      <tr>
+        <td><strong>F4: Tool Errors Not Passed On</strong></td>
+        <td>47 (15.06%)</td>
+        <td>Pricing API returns <code>503</code>, but agent hides it and logs "done".</td>
+        <td>Structured tool error propagation, bounded retry, and escalation.</td>
+      </tr>
+      <tr>
+        <td><strong>F5: Role Drift</strong></td>
+        <td>41 (13.14%)</td>
+        <td>Pricing attempts dangerous-goods classification itself.</td>
+        <td>Server-side RBAC tool allow-lists blocking unauthorized actions.</td>
+      </tr>
+      <tr>
+        <td><strong>F6: Premature Termination</strong></td>
+        <td>38 (12.18%)</td>
+        <td>Supervisor marks task done before Compliance check completes.</td>
+        <td>Hard-coded mandatory completion checklist gate in backend.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Task 138.2 — Cost of Failure Calculation</h2>
+  <ul>
+    <li><strong>Failure Rate:</strong> <code>(312 / 2,400) × 100 = 13.00%</code> (Success Rate: <code>87.00%</code>)</li>
+    <li><strong>Successful Tokens &amp; Cost:</strong> <code>2,088 × 18,000 = 37,584,000</code> tokens → <code>37.584 × ₹60 = ₹2,255.04</code></li>
+    <li><strong>Failed Tokens &amp; Cost:</strong> <code>312 × 41,000 = 12,792,000</code> tokens → <code>12.792 × ₹60 = ₹767.52</code></li>
+    <li><strong>Total Weekly Cost:</strong> <code>₹2,255.04 + ₹767.52 = ₹3,022.56</code> (<code>50,376,000</code> total tokens)</li>
+    <li><strong>Failure Spending Share:</strong> <code>(767.52 / 3,022.56) × 100 = 25.39%</code></li>
+  </ul>
+
+  <h2>5. Task 138.4 — Is Multi-Agent the Right Design?</h2>
+  <div class="callout">
+    <strong>Architecture Recommendation:</strong> Free-form multi-agent chat (Mode A) is the wrong design for structured container amendments because natural-language coordination wastes tokens and hides errors. A <strong>Fixed Controlled Workflow Graph (Mode B)</strong>—or a single orchestrator calling deterministic tools—eliminates hand-off loops, enforces state versioning and RBAC in code, and guarantees that Compliance never gets skipped.
+  </div>
+
+  <h2>6. Task 138.5 — Early Warning Signals &amp; Thresholds</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Failure Mode</th>
+        <th>Monitoring Signal</th>
+        <th>Alert Threshold</th>
+        <th>Severity</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Delegation Ping-Pong</td><td>Pair hand-off counter</td><td><code>&gt; 3 hand-offs</code></td><td>Warning</td></tr>
+      <tr><td>Conflicting Outputs</td><td>Canonical field equality check</td><td>Any critical field mismatch</td><td>Warning</td></tr>
+      <tr><td>Stale Shared State</td><td>Agent <code>stateVersion</code> vs canonical version</td><td>Version mismatch (<code>delta != 0</code>)</td><td>Warning</td></tr>
+      <tr><td>Tool Errors Not Passed On</td><td>Tool error rate / silent status</td><td>Tool error rate <code>&gt; 2%</code></td><td>Warning</td></tr>
+      <tr><td>Role Drift</td><td>RBAC tool allow-list check</td><td>Any unauthorized action (<code>0</code> tolerance)</td><td>Critical</td></tr>
+      <tr><td>Premature Termination</td><td>Mandatory checklist gate</td><td>Any missing step at completion</td><td>Critical</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Application Features, API Endpoints &amp; Verification</h2>
+  <ul>
+    <li><strong>User Page (<code>/#user</code>):</strong> Simple customer portal to submit container changes, view live 4-step progress, inspect itemized pricing (Base Freight, Route Factor, <code>₹6,800</code> Amendment Fee), vessel schedule, safety status, and generate a printable Freight Amendment Invoice (<code>INV-XXXX</code>).</li>
+    <li><strong>Backend &amp; Live AI Page (<code>/#backend</code>):</strong> Real-time Socket.IO monitor displaying live prompts sent to <code>qwen2.5:3b-instruct</code>, raw JSON outputs, latency, token counts, Before vs. After failure simulations, cost calculator, live alerts, and model settings.</li>
+    <li><strong>Security &amp; Resilience:</strong> Helmet CSP/headers, strict CORS, rate limiting, allow-list input validation, HTTP method restrictions (<code>GET</code>/<code>POST</code>), plus automatic Demo Mode fallback when MongoDB or Ollama is offline.</li>
+    <li><strong>Verification Status:</strong> Automated backend suite (<code>backend/tests/testSuite.js</code>) passed <strong>12/12 tests</strong>; Vite production frontend build succeeded cleanly.</li>
+  </ul>
+
+</body>
+</html>
